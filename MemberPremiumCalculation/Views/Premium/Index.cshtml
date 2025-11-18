@@ -1,0 +1,44 @@
+﻿
+@model MemberPremiumCalculation.Models.PremiumInputModel
+
+<h2>Premium Calculation</h2>
+
+<form id="premiumForm">
+    <label>Name:</label>
+    <input type="text" name="Name" required />
+
+    <label>Age Next Birthday:</label>
+    <input type="number" name="AgeNextBirthday" required />
+
+    <label>Date of Birth (mm/yyyy):</label>
+    <input type="text" name="DateOfBirth" placeholder="MM/YYYY" required />
+
+    <label>Occupation:</label>
+    <select name="Occupation" id="occupationSelect">
+        @foreach (var occ in ViewBag.Occupations)
+        {
+            <option value="@occ">@occ</option>
+        }
+    </select>
+
+    <label>Death – Sum Insured:</label>
+    <input type="number" name="DeathSumInsured" required />
+
+</form>
+
+<div id="premiumResult"></div>
+
+<script src="~/lib/jquery/jquery.min.js"></script>
+
+<script>
+    $("select[name='Occupation']").change(function () {
+        $.ajax({
+            url: '/Premium/CalculatePremium',
+            type: 'POST',
+            data: $("#premiumForm").serialize(),
+            success: function (result) {
+                $("#premiumResult").html(result);
+            }
+        });
+    });
+</script>
